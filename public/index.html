@@ -141,7 +141,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- 1. Sticky Header / Navigation -->
     <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
       <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
-        <a href="#home" class="flex items-center gap-gutter-sm">
+        <a href="/" class="flex items-center gap-gutter-sm">
           <img src="/images/pride-crest.png" alt="The Pride by Gupta Caterers heritage crest" class="h-12 w-10 object-cover rounded-sm border border-outline-variant bg-surface-container-low shrink-0">
           <div class="flex flex-col">
             <span class="font-headline text-headline-sm text-primary tracking-tight" data-design-text-token="headline-sm">The Pride Saga</span>
@@ -1240,6 +1240,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           successBox.classList.remove('flex');
           form.classList.remove('hidden');
         });
+      }
+
+      // Keep browser URL clean (no #home or section #hash fragments)
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+      document.querySelectorAll('a[href="/"]').forEach(function (homeLink) {
+        homeLink.addEventListener('click', function (e) {
+          if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: scrollBehavior });
+            if (window.location.hash) {
+              history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+          }
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          var id = anchor.getAttribute('href').slice(1);
+          if (!id) return;
+          var target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          if (id === 'home') {
+            window.scrollTo({ top: 0, behavior: scrollBehavior });
+          } else {
+            target.scrollIntoView({ behavior: scrollBehavior });
+          }
+          if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        });
+      });
+
+      if (window.location.hash) {
+        var initialId = window.location.hash.slice(1);
+        var initialTarget = initialId ? document.getElementById(initialId) : null;
+        if (initialId === 'home') {
+          window.scrollTo(0, 0);
+        } else if (initialTarget) {
+          initialTarget.scrollIntoView({ behavior: 'auto' });
+        }
+        history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     })();
   </script>
