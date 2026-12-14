@@ -6,7 +6,7 @@ Static website ready for zero-config deployment on Vercel.
 
 - `public/index.html` — Production site entry point
 - `public/404.html` — Branded 404 fallback page
-- `public/favicon.svg` — Site monogram icon
+- `public/favicon.png` — Site crest favicon icon
 - `public/robots.txt` — Search engine crawl rules
 - `vercel.json` — Vercel static output (`public`), clean URLs, and security headers
 - `.vercelignore` — Excludes original Stitch export artifacts and screenshots from CLI uploads
