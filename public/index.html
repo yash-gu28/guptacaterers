@@ -1049,9 +1049,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-inverse-on-surface/70">
+        <div class="pt-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-inverse-on-surface/70 text-center md:text-left">
           <p data-design-text-token="body-sm">© 2026 The Pride Saga by Gupta Caterers &amp; Event Management. All rights reserved.</p>
-          <p data-design-text-token="body-sm">Serving Jaipur &amp; Heritage Rajasthan</p>
+          <div class="flex flex-col sm:flex-row items-center gap-gutter-sm sm:gap-gutter-md">
+            <p data-design-text-token="body-sm">Serving Jaipur &amp; Heritage Rajasthan</p>
+            <span class="hidden sm:inline text-inverse-on-surface/40" aria-hidden="true">·</span>
+            <p data-design-text-token="body-sm">Designed with <span class="text-secondary-container" aria-label="love">♥</span> by <span class="text-inverse-on-surface">DesignDynamo</span></p>
+          </div>
         </div>
       </div>
     </footer>
